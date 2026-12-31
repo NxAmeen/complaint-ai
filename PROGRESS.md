@@ -26,7 +26,9 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] GitHub or deployment: ask the owner first.
+- [ ] GitHub: the owner approved the push. The local commit on `main` is ready.
+  Needs an empty GitHub repository, then `git remote add origin <URL>` and `git push -u origin main`.
+- [ ] Deployment: ask the owner first.
 
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.
