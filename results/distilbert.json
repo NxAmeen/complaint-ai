@@ -1,0 +1,5 @@
+{
+  "test_macro_f1": 0.6881,
+  "train_rows": 20000,
+  "device": "mps"
+}

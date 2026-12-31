@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+mlflow.db
+mlruns/
+mlartifacts/

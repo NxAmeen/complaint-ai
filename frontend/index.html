@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint desk</title>
+<style>
+  :root { --ink:#17212b; --soft:#5a6672; --line:#d5dbe0; --page:#fff; --band:#0b5c5a; --ontop:#fff; --red:#b3261e; --field:#f3f6f6; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8edf0; --soft:#a3b0ba; --line:#34424c; --page:#121a20; --red:#ff9c92; --field:#1b262e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, sans-serif; background:var(--page); color:var(--ink); }
+  header { background:var(--band); color:var(--ontop); padding:28px max(20px, calc(50vw - 540px)); }
+  h1 { margin:0; font-size:32px; line-height:1.1; }
+  header p { margin:8px 0 0; }
+  main { max-width:1120px; margin:auto; padding:28px 20px 60px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:40px; }
+  @media (max-width:800px) { main { grid-template-columns:minmax(0,1fr); } }
+  h2 { font-size:18px; margin:24px 0 6px; } h2:first-child { margin-top:0; }
+  label { font-weight:600; display:block; margin-bottom:6px; }
+  textarea { width:100%; padding:12px; font:inherit; color:inherit; background:var(--field); border:1px solid var(--line); border-radius:6px; }
+  button { font:inherit; font-weight:600; min-height:44px; padding:0 20px; border:0; border-radius:6px; background:var(--band); color:var(--ontop); cursor:pointer; margin-top:10px; }
+  button:disabled { opacity:.6; } button.plain { background:none; color:inherit; border:1px solid var(--line); margin-left:6px; }
+  :focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
+  #type { font-size:28px; font-weight:700; line-height:1.2; } .soft { color:var(--soft); } .alert { color:var(--red); font-weight:600; }
+  ol { padding-left:20px; } li { margin-bottom:12px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<header><h1>Complaint desk</h1><p>Paste a complaint to see its type, its team and a draft reply.</p></header>
+<main>
+  <form id="form">
+    <label for="text">Customer complaint</label>
+    <textarea id="text" rows="10" minlength="15" maxlength="5000" required></textarea>
+    <button id="go">Analyze</button><button type="button" class="plain" id="sample">Use an example</button>
+    <p class="soft">Demo only. Leave out real names and account numbers: with an API key set, the text goes to an outside LLM.</p>
+    <p id="error" class="alert" role="alert"></p>
+  </form>
+  <section id="empty" class="soft">Results will show here.</section>
+  <section id="result" aria-live="polite" hidden>
+    <div id="type"></div>
+    <div id="sure" class="soft"></div>
+    <p id="review" class="alert"></p>
+    <h2>Send to</h2><div id="team"></div>
+    <h2>Urgency</h2><div id="urgent"></div>
+    <h2>Draft reply</h2>
+    <textarea id="reply" rows="8" aria-label="Draft reply"></textarea>
+    <p class="soft">Written by: <span id="writer"></span>. Check it before sending.</p>
+    <h2>Similar past complaints</h2><ol id="similar"></ol>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$('sample').onclick = () => {
+  $('text').value = 'Someone used my credit card without my permission and 2,000 dollars is gone. I called the bank twice and nobody has helped me.';
+};
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  $('error').textContent = '';
+  $('go').disabled = true;
+  $('go').textContent = 'Working...';
+  try {
+    const response = await fetch('/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: $('text').value})
+    });
+    if (!response.ok) throw new Error();
+    show(await response.json());
+  } catch {
+    $('error').textContent = 'That did not work. Use 15 to 5,000 characters and check that the server is running.';
+  }
+  $('go').disabled = false;
+  $('go').textContent = 'Analyze';
+};
+function show(data) {
+  $('empty').hidden = true;
+  $('result').hidden = false;
+  $('type').textContent = data.product;
+  $('sure').textContent = Math.round(data.confidence * 100) + '% confident';
+  $('review').textContent = data.needs_review ? 'Low confidence: a person should choose the type.' : '';
+  $('team').textContent = data.team;
+  $('urgent').textContent = data.urgent ? 'Urgent: ' + data.reasons.join(', ') : 'Not marked urgent';
+  $('urgent').className = data.urgent ? 'alert' : '';
+  $('reply').value = data.reply;
+  $('writer').textContent = data.reply_by;
+  // textContent shows customer text as plain text, so it can never run as code
+  $('similar').replaceChildren(...data.similar.map(item => {
+    const li = document.createElement('li');
+    const info = document.createElement('div');
+    info.className = 'soft';
+    info.textContent = Math.round(item.similarity * 100) + '% similar. ' + item.issue + '. Outcome: ' + item.outcome;
+    const text = document.createElement('div');
+    text.textContent = item.text.length > 260 ? item.text.slice(0, 260) + '...' : item.text;
+    li.append(info, text);
+    return li;
+  }));
+}
+</script>
+</body>
+</html>
