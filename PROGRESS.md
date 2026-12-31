@@ -13,6 +13,9 @@ Read this first in a new session. Do not redo finished steps.
 8. `notebooks/walkthrough.ipynb` run and saved with its output and charts.
 9. `README.md` has all the real scores. Tests run again: 6 of 6 pass.
 10. Pushed to a private GitHub repository: https://github.com/NxAmeen/complaint-ai
+11. Website live on Vercel's free Hobby plan: https://complaint-ai-beige.vercel.app (public, no Gemini key).
+    Tested live with 25 complaints: same answers as on the Mac on all 25, about 0.6 seconds each.
+    To update it: `.venv/bin/python -m deploy.make_site`, then `npx vercel@latest deploy --prod` inside `deploy/site`.
 
 ## Scores measured (from `results/`)
 - Linear SVM: test macro F1 0.7128, accuracy 0.8126. Validation 0.7270.
@@ -27,12 +30,10 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] Deployment: the owner wants a free host (1 Jan 2027). Using Vercel's free Hobby plan: no card, public, no Gemini key.
-  Google Cloud Run was dropped because it needs a card. Nothing was created there.
-  - Done: `deploy/` makes a light website without PyTorch. Tested on 200 complaints: same answers as the full one on all 200.
-  - Make the folder: `.venv/bin/python -m deploy.make_site`
-  - Sign in once: `npx vercel@latest login`
-  - Deploy: `npx vercel@latest deploy deploy/site --prod`
+- [ ] **Before the next `git push`:** disconnect GitHub from the Vercel project (needs the owner's approval).
+  Vercel connected it by itself, so a push would try to replace the website with the heavy version.
+  Command, inside `deploy/site`: `npx vercel@latest git disconnect`
+- [ ] Then push the local commits, if the owner agrees.
 
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.

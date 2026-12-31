@@ -3,6 +3,8 @@
 Reads a customer complaint, finds its type, sends it to the right team, flags urgent cases,
 finds similar past complaints and drafts a reply for a person to check.
 
+**Live demo:** https://complaint-ai-beige.vercel.app
+
 ## Results
 
 Measured on the real CFPB data. Training: January-February 2026. Test: 18,782 complaints from March 2026, in 11 categories.
@@ -59,6 +61,7 @@ With Docker, after training: `docker build -t complaint-ai .` then
 | `src/urgency.py`, `src/teams.py` | Urgency rules and team routing |
 | `src/reply.py` | Drafts the reply |
 | `api/main.py`, `frontend/index.html` | The website |
+| `deploy/` | Makes a light version of the website, without PyTorch, for free hosting |
 
 ## Limits
 
