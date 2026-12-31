@@ -27,7 +27,11 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] Deployment: ask the owner first.
+- [ ] Deployment: the owner asked for it on 1 Jan 2027. Waiting for the owner to choose a host.
+  - Measured on CPU: about 690 MB peak memory, 0.05 seconds per complaint, 75 MB upload.
+  - Render free (512 MB) is too small. Hugging Face Docker Spaces need PRO ($9 a month).
+  - Google Cloud Run fits its free monthly limits but needs a payment card. It also needs a `.gcloudignore`,
+    because `.gitignore` leaves out `models/`, which the website needs.
 
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.
