@@ -1,0 +1,13 @@
+# Upload only what the Dockerfile needs. Without this file, gcloud follows .gitignore and leaves out models/
+/*
+!/Dockerfile
+!/requirements-api.txt
+!/src/
+!/api/
+!/frontend/
+!/models/
+/models/distilbert/
+/models/*.log
+/models/*.pt
+__pycache__/
+.DS_Store
