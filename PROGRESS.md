@@ -15,6 +15,7 @@ Read this first in a new session. Do not redo finished steps.
 10. Pushed to a private GitHub repository: https://github.com/NxAmeen/complaint-ai
 11. Website live on Vercel's free Hobby plan: https://complaint-ai-beige.vercel.app (public, no Gemini key).
     Tested live with 25 complaints: same answers as on the Mac on all 25, about 0.6 seconds each.
+    GitHub is disconnected from Vercel, so a push does not change the website.
     To update it: `.venv/bin/python -m deploy.make_site`, then `npx vercel@latest deploy --prod` inside `deploy/site`.
 
 ## Scores measured (from `results/`)
@@ -30,10 +31,6 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] **Before the next `git push`:** disconnect GitHub from the Vercel project (needs the owner's approval).
-  Vercel connected it by itself, so a push would try to replace the website with the heavy version.
-  Command, inside `deploy/site`: `npx vercel@latest git disconnect`
-- [ ] Then push the local commits, if the owner agrees.
 
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.
