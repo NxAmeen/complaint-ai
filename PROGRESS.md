@@ -27,12 +27,12 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] Deployment: the owner chose Google Cloud Run (1 Jan 2027), public, without the Gemini key.
-  - Done: `gcloud` installed, `.gcloudignore` made, upload list and Linux packages checked.
-  - Google sign-in done. The project ID `complaint-ai` is not in the signed-in account, and that account has no billing account.
-  - Waiting for the owner: the correct project ID (or the other Google account), and billing turned on.
-  - Then: `gcloud run deploy complaint-ai --source . --project PROJECT_ID --region asia-south1 --port 8000 --memory 2Gi --max-instances 1 --allow-unauthenticated`
-  - Measured on CPU: about 690 MB peak memory, 0.05 seconds per complaint, 75 MB upload.
+- [ ] Deployment: the owner wants a free host (1 Jan 2027). Using Vercel's free Hobby plan: no card, public, no Gemini key.
+  Google Cloud Run was dropped because it needs a card. Nothing was created there.
+  - Done: `deploy/` makes a light website without PyTorch. Tested on 200 complaints: same answers as the full one on all 200.
+  - Make the folder: `.venv/bin/python -m deploy.make_site`
+  - Sign in once: `npx vercel@latest login`
+  - Deploy: `npx vercel@latest deploy deploy/site --prod`
 
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.

@@ -11,3 +11,4 @@ models/*
 mlflow.db
 mlruns/
 mlartifacts/
+deploy/site/
