@@ -29,7 +29,8 @@ Read this first in a new session. Do not redo finished steps.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
 - [ ] Deployment: the owner chose Google Cloud Run (1 Jan 2027), public, without the Gemini key.
   - Done: `gcloud` installed, `.gcloudignore` made, upload list and Linux packages checked.
-  - Waiting for the owner: Google sign-in (`gcloud auth login`), a project ID, and billing turned on.
+  - Google sign-in done. The project ID `complaint-ai` is not in the signed-in account, and that account has no billing account.
+  - Waiting for the owner: the correct project ID (or the other Google account), and billing turned on.
   - Then: `gcloud run deploy complaint-ai --source . --project PROJECT_ID --region asia-south1 --port 8000 --memory 2Gi --max-instances 1 --allow-unauthenticated`
   - Measured on CPU: about 690 MB peak memory, 0.05 seconds per complaint, 75 MB upload.
 
