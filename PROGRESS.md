@@ -12,6 +12,7 @@ Read this first in a new session. Do not redo finished steps.
 7. DistilBERT trained on 20,000 rows.
 8. `notebooks/walkthrough.ipynb` run and saved with its output and charts.
 9. `README.md` has all the real scores. Tests run again: 6 of 6 pass.
+10. Pushed to a private GitHub repository: https://github.com/NxAmeen/complaint-ai
 
 ## Scores measured (from `results/`)
 - Linear SVM: test macro F1 0.7128, accuracy 0.8126. Validation 0.7270.
@@ -26,8 +27,6 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] Label 300 complaints to measure the urgency rules: `python -m src.urgency_score`.
-- [ ] GitHub: the owner approved the push. The local commit on `main` is ready.
-  Needs an empty GitHub repository, then `git remote add origin <URL>` and `git push -u origin main`.
 - [ ] Deployment: ask the owner first.
 
 ## Known limits
