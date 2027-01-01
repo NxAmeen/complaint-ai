@@ -31,6 +31,7 @@ Read this first in a new session. Do not redo finished steps.
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
 - [ ] The owner is labelling `data/urgency_labels.csv` (300 rows, made 1 Jan 2027): 1 = urgent, 0 = not urgent.
+  Labelling tool: `.venv/bin/python -m src.label_urgency`. It saves every answer and continues where it stopped.
   Never make this file again, or the labels are lost. When done: `.venv/bin/python -m src.urgency_score`, then add the scores to `README.md`.
   Use these rows only to measure the rules. They come from the test data.
 

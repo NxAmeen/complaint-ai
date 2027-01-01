@@ -47,3 +47,19 @@ def test_api(monkeypatch):
         assert answer.status_code == 200
         assert answer.json()["urgent"] is True
         assert len(answer.json()["similar"]) == 5
+
+
+def test_label_tool(tmp_path, monkeypatch):
+    from src import label_urgency
+
+    # Use a small made-up file, never the real labels
+    path = str(tmp_path / "labels.csv")
+    pd.DataFrame({"text": ["one", "two", "three", "four"], "urgent": [None, None, None, "0"]}).to_csv(path, index=False)
+    monkeypatch.setattr(label_urgency, "PATH", path)
+    # Label one, a wrong key, skip two, go back to two, label it, stop
+    answers = iter(["1", "x", "s", "b", "0", "q"])
+    monkeypatch.setattr("builtins.input", lambda question: next(answers))
+    label_urgency.main()
+    saved = pd.read_csv(path, dtype=str, keep_default_na=False)
+    assert saved["urgent"].tolist() == ["1", "0", "", "0"]
+    assert saved["text"].tolist() == ["one", "two", "three", "four"]

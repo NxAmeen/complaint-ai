@@ -66,7 +66,8 @@ With Docker, after training: `docker build -t complaint-ai .` then
 ## Limits
 
 - The website uses the TF-IDF model because it is small and fast. DistilBERT is a comparison.
-- Urgency uses keyword rules. Measure them with `python -m src.urgency_score` and your own 300 labels.
+- Urgency uses keyword rules, and their accuracy is not measured yet. To measure them: run `python -m src.urgency_score` to make
+  300 rows, label them with `python -m src.label_urgency`, then run `python -m src.urgency_score` again.
 - The archive has complaints and outcomes, but no real bank replies, so draft quality needs human review.
 - Credit reporting is 89% of all January-February complaints, but few of those include a text, so it is only 2.5% of the training data.
 - People chose to publish these US complaints. They do not represent all bank customers.
