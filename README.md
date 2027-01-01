@@ -70,3 +70,7 @@ With Docker, after training: `docker build -t complaint-ai .` then
 - The archive has complaints and outcomes, but no real bank replies, so draft quality needs human review.
 - Credit reporting is 89% of all January-February complaints, but few of those include a text, so it is only 2.5% of the training data.
 - People chose to publish these US complaints. They do not represent all bank customers.
+
+## License
+
+[MIT](LICENSE). The complaint data comes from the CFPB and is not covered by this license.
