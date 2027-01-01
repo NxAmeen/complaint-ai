@@ -12,7 +12,7 @@ Read this first in a new session. Do not redo finished steps.
 7. DistilBERT trained on 20,000 rows.
 8. `notebooks/walkthrough.ipynb` run and saved with its output and charts.
 9. `README.md` has all the real scores. Tests run again: 6 of 6 pass.
-10. Pushed to a private GitHub repository: https://github.com/NxAmeen/complaint-ai
+10. Pushed to GitHub (public since 1 Jan 2027): https://github.com/NxAmeen/complaint-ai
 11. Website live on Vercel's free Hobby plan: https://complaint-ai-beige.vercel.app (public, no Gemini key).
     Tested live with 25 complaints: same answers as on the Mac on all 25, about 0.6 seconds each.
     GitHub is disconnected from Vercel, so a push does not change the website.
