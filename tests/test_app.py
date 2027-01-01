@@ -63,3 +63,12 @@ def test_label_tool(tmp_path, monkeypatch):
     saved = pd.read_csv(path, dtype=str, keep_default_na=False)
     assert saved["urgent"].tolist() == ["1", "0", "", "0"]
     assert saved["text"].tolist() == ["one", "two", "three", "four"]
+
+
+def test_urgency_model():
+    from src.train_urgency import make_model
+
+    texts = ["money was stolen from my account", "someone stole money from my account",
+             "please correct my credit report", "please fix my credit report"]
+    model = make_model().fit(texts, [1, 1, 0, 0])
+    assert model.predict(["they stole my money", "fix my report please"]).tolist() == [1, 0]

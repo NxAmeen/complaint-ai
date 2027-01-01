@@ -43,3 +43,11 @@ Read this first in a new session. Do not redo finished steps.
 ## Known limits
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.
 - Draft replies use the template until the owner puts a Gemini key in `.env`.
+
+## Small urgency model (trained and measured, not on the website yet)
+- Train it again: `.venv/bin/python -m src.train_urgency`. It saves `models/urgency.joblib` and `results/urgency_model.json`.
+- Labels by Claude (AI): 500 training complaints (172 urgent) and 200 test complaints (60 urgent), in `results/urgency_*_labels.csv`.
+- Seven simple set-ups were compared on training data only. TF-IDF + Logistic Regression won and was locked before the test labels were made.
+- Test: model F1 0.780, keyword rules F1 0.661. Model minus rules: 0.02 to 0.22 (95% range).
+- Do not tune on these 200; a new fair test needs new unread complaints.
+- Left: let the website use the model (owner decides), then make and deploy the site again.

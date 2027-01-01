@@ -59,6 +59,7 @@ With Docker, after training: `docker build -t complaint-ai .` then
 | `src/topics.py` | Finds new topics (BERTopic) |
 | `src/check_drift.py` | Checks the model on later complaints |
 | `src/urgency.py`, `src/teams.py` | Urgency rules and team routing |
+| `src/train_urgency.py` | Trains a small urgency model and compares it with the rules |
 | `src/reply.py` | Drafts the reply |
 | `api/main.py`, `frontend/index.html` | The website |
 | `deploy/` | Makes a light version of the website, without PyTorch, for free hosting |
@@ -66,11 +67,12 @@ With Docker, after training: `docker build -t complaint-ai .` then
 ## Limits
 
 - The website uses the TF-IDF model because it is small and fast. DistilBERT is a comparison.
-- Urgency uses keyword rules. Rough check on 300 test complaints: precision 0.670, recall 0.648, F1 0.659
-  (95% range for F1 about 0.57 to 0.74). **These labels were made by an AI (Claude), not a person.** Claude had already seen
-  the rules, and read long complaints in shortened form.
-- A longer set of rules was tried and not used. It looked better on the 100 training complaints it was written from (F1 0.812 against 0.621),
-  but worse on 200 complaints not read before (0.600 against 0.677). See `results/urgency_claude_200.json`.
+- The website flags urgent cases with keyword rules. A small trained model (`src/train_urgency.py`) is better, but the website does not use it yet.
+  On 200 test complaints: model precision 0.793, recall 0.767, F1 0.780; keyword rules precision 0.627, recall 0.700, F1 0.661
+  (95% range for the model's F1 about 0.69 to 0.86). It learned from 500 training complaints. Scores are in `results/urgency_model.json`.
+- **All these urgency labels were made by an AI (Claude), not a person.** Claude read long complaints in shortened form and already knew the keyword rules.
+  The model still misses about 1 in 4 urgent complaints, including some about foreclosure and repossession.
+- A longer set of keyword rules was tried and not used, because it scored lower on complaints not read before. See `results/urgency_claude_200.json`.
 - The rules are not yet measured against a person's labels. To do that: run `python -m src.urgency_score` to make
   300 rows, label them with `python -m src.label_urgency`, then run `python -m src.urgency_score` again.
 - The archive has complaints and outcomes, but no real bank replies, so draft quality needs human review.
