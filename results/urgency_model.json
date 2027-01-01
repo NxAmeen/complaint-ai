@@ -13,5 +13,10 @@
     "precision": 0.627,
     "recall": 0.7,
     "f1": 0.661
+  },
+  "test_model_and_rules": {
+    "precision": 0.73,
+    "recall": 0.767,
+    "f1": 0.748
   }
 }

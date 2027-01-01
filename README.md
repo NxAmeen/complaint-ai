@@ -58,7 +58,7 @@ With Docker, after training: `docker build -t complaint-ai .` then
 | `src/search.py` | Finds similar complaints (MiniLM + ChromaDB) |
 | `src/topics.py` | Finds new topics (BERTopic) |
 | `src/check_drift.py` | Checks the model on later complaints |
-| `src/urgency.py`, `src/teams.py` | Urgency rules and team routing |
+| `src/urgency.py`, `src/teams.py` | Urgency rules, the urgent or not decision, and team routing |
 | `src/train_urgency.py` | Trains a small urgency model and compares it with the rules |
 | `src/reply.py` | Drafts the reply |
 | `api/main.py`, `frontend/index.html` | The website |
@@ -67,9 +67,18 @@ With Docker, after training: `docker build -t complaint-ai .` then
 ## Limits
 
 - The website uses the TF-IDF model because it is small and fast. DistilBERT is a comparison.
-- The website flags urgent cases with keyword rules. A small trained model (`src/train_urgency.py`) is better, but the website does not use it yet.
-  On 200 test complaints: model precision 0.793, recall 0.767, F1 0.780; keyword rules precision 0.627, recall 0.700, F1 0.661
-  (95% range for the model's F1 about 0.69 to 0.86). It learned from 500 training complaints. Scores are in `results/urgency_model.json`.
+- The code flags a complaint as urgent if a small model is at least 50% sure, or at least 35% sure and a keyword rule also matches.
+  The model learned from 500 training complaints. The live demo gets this only when the site is deployed again.
+
+  | On 200 test complaints (60 urgent) | Precision | Recall | F1 |
+  |---|---|---|---|
+  | Keyword rules only | 0.627 | 0.700 | 0.661 |
+  | Model only | 0.793 | 0.767 | **0.780** |
+  | Model and rules together (used by the code) | 0.730 | 0.767 | 0.748 |
+
+  The model alone scored higher here, but it missed clear cases in very short messages, such as "My credit card was stolen".
+  The combination was chosen on training data (F1 0.787, model alone 0.783) and was not changed after seeing this table.
+  Scores are in `results/urgency_model.json`.
 - **All these urgency labels were made by an AI (Claude), not a person.** Claude read long complaints in shortened form and already knew the keyword rules.
   The model still misses about 1 in 4 urgent complaints, including some about foreclosure and repossession.
 - A longer set of keyword rules was tried and not used, because it scored lower on complaints not read before. See `results/urgency_claude_200.json`.

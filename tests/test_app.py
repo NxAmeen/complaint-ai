@@ -4,7 +4,7 @@ import pytest
 from src.clean_data import clean_text
 from src.reply import make_prompt, template
 from src.teams import team_for
-from src.urgency import check
+from src.urgency import check, is_urgent
 
 
 def test_clean_text_removes_hidden_parts():
@@ -19,6 +19,13 @@ def test_urgent():
 
 def test_not_urgent():
     assert check("Please correct the spelling of my street name") == []
+
+
+def test_model_and_rules_together():
+    assert is_urgent(0.6, [])
+    assert is_urgent(0.4, ["Possible fraud or theft"])
+    assert not is_urgent(0.4, [])
+    assert not is_urgent(0.2, ["Possible fraud or theft"])
 
 
 def test_teams():

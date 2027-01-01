@@ -1,4 +1,4 @@
-"""Is a complaint urgent? Simple rules, so staff can see the reason."""
+"""Is a complaint urgent? A small model gives a chance, and simple rules give staff the reason."""
 import re
 
 RULES = {
@@ -13,3 +13,8 @@ def check(text):
     """Return a list of reasons. An empty list means not urgent."""
     text = text.lower().replace("\u2019", "'").replace("cannot", "can't")
     return [reason for reason, pattern in RULES.items() if re.search(pattern, text)]
+
+
+def is_urgent(chance, reasons):
+    """Urgent if the model is at least 50% sure, or at least 35% sure and a rule also found a reason."""
+    return bool(chance >= 0.5 or (chance >= 0.35 and reasons))

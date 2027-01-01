@@ -3,7 +3,7 @@ To skip the slow DistilBERT step: python run_all.py --fast"""
 import subprocess
 import sys
 
-steps = ["download_data", "clean_data", "train_model", "train_distilbert", "search", "topics", "check_drift"]
+steps = ["download_data", "clean_data", "train_model", "train_urgency", "train_distilbert", "search", "topics", "check_drift"]
 if "--fast" in sys.argv:
     steps.remove("train_distilbert")
 

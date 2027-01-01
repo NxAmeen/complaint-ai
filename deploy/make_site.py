@@ -14,6 +14,7 @@ FILES = {
     "deploy/pyproject.toml": "pyproject.toml",
     "models/model.joblib": "models/model.joblib",
     "models/tfidf.joblib": "models/tfidf.joblib",
+    "models/urgency.joblib": "models/urgency.joblib",
 }
 for name in ["__init__", "clean_data", "download_data", "predict", "reply", "teams", "urgency"]:
     FILES[f"src/{name}.py"] = f"src/{name}.py"

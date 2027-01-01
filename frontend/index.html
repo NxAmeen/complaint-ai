@@ -78,7 +78,10 @@ function show(data) {
   $('sure').textContent = Math.round(data.confidence * 100) + '% confident';
   $('review').textContent = data.needs_review ? 'Low confidence: a person should choose the type.' : '';
   $('team').textContent = data.team;
-  $('urgent').textContent = data.urgent ? 'Urgent: ' + data.reasons.join(', ') : 'Not marked urgent';
+  const reasons = data.reasons.join(', ');
+  $('urgent').textContent = data.urgent
+    ? 'Urgent: ' + (reasons || 'found by the model, no keyword matched')
+    : 'Not marked urgent' + (reasons ? '. Please check, the text mentions: ' + reasons : '');
   $('urgent').className = data.urgent ? 'alert' : '';
   $('reply').value = data.reply;
   $('writer').textContent = data.reply_by;

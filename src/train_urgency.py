@@ -8,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, precision_score, recall_score
 from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import make_pipeline
-from src.urgency import check
+from src.urgency import check, is_urgent
 
 PATH = "models/urgency.joblib"
 
@@ -46,6 +46,9 @@ def main():
 
     # The final exam: 200 test complaints. Do not change the model to fit them
     test_texts, test_urgent = read("test", "test_row")
+    chances = model.predict_proba(test_texts)[:, 1]
+    reasons = [check(text) for text in test_texts]
+    together = [int(is_urgent(chance, why)) for chance, why in zip(chances, reasons)]
     results = {
         "labelled_by": "Claude (AI), not a person",
         "train_complaints": len(texts),
@@ -53,7 +56,8 @@ def main():
         "test_urgent": int(test_urgent.sum()),
         "f1_inside_training_data": round(inside, 3),
         "test_model": score(test_urgent, model.predict(test_texts)),
-        "test_keyword_rules": score(test_urgent, [int(bool(check(text))) for text in test_texts]),
+        "test_keyword_rules": score(test_urgent, [int(bool(why)) for why in reasons]),
+        "test_model_and_rules": score(test_urgent, together),  # what the website uses
     }
     with open("results/urgency_model.json", "w") as file:
         json.dump(results, file, indent=2)
