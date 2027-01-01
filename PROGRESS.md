@@ -44,7 +44,7 @@ Read this first in a new session. Do not redo finished steps.
 - Urgency rules missed a possible identity theft ("a loan I never opened"). Not changed.
 - Draft replies use the template until the owner puts a Gemini key in `.env`.
 
-## Small urgency model (connected in the code, NOT on the live website yet)
+## Small urgency model (live on the website since 1 Jan 2027)
 - Train it again: `.venv/bin/python -m src.train_urgency`. It saves `models/urgency.joblib` and `results/urgency_model.json`.
 - Labels by Claude (AI): 500 training complaints (172 urgent) and 200 test complaints (60 urgent), in `results/urgency_*_labels.csv`.
 - Seven simple set-ups were compared on training data only. TF-IDF + Logistic Regression won and was locked before the test labels were made.
@@ -54,5 +54,5 @@ Read this first in a new session. Do not redo finished steps.
   Why: the model alone misses short messages like "My credit card was stolen". Chosen on training data: F1 0.787, model alone 0.783.
   Test, measured once after choosing: precision 0.730, recall 0.767, F1 0.748. Same 46 caught as the model alone, 17 false alarms instead of 12.
 - Still missed: "They will repossess my car tomorrow and I need it for work".
-- Checked on the Mac: 9 tests pass; full and light versions gave the same answers on 33 of 33 complaints. `deploy/site` is made and ready.
-- Left (ask the owner first): push, then `npx vercel@latest deploy --prod` inside `deploy/site`.
+- Checked on the Mac: 9 tests pass; full and light versions gave the same answers on 33 of 33 complaints.
+- Deployed to Vercel. The live site gave the same answers as the Mac on 33 of 33 complaints, about 0.5 seconds each.

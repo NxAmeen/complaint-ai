@@ -67,14 +67,14 @@ With Docker, after training: `docker build -t complaint-ai .` then
 ## Limits
 
 - The website uses the TF-IDF model because it is small and fast. DistilBERT is a comparison.
-- The code flags a complaint as urgent if a small model is at least 50% sure, or at least 35% sure and a keyword rule also matches.
-  The model learned from 500 training complaints. The live demo gets this only when the site is deployed again.
+- The website flags a complaint as urgent if a small model is at least 50% sure, or at least 35% sure and a keyword rule also matches.
+  The model learned from 500 training complaints.
 
   | On 200 test complaints (60 urgent) | Precision | Recall | F1 |
   |---|---|---|---|
   | Keyword rules only | 0.627 | 0.700 | 0.661 |
   | Model only | 0.793 | 0.767 | **0.780** |
-  | Model and rules together (used by the code) | 0.730 | 0.767 | 0.748 |
+  | Model and rules together (used by the website) | 0.730 | 0.767 | 0.748 |
 
   The model alone scored higher here, but it missed clear cases in very short messages, such as "My credit card was stolen".
   The combination was chosen on training data (F1 0.787, model alone 0.783) and was not changed after seeing this table.
