@@ -23,8 +23,11 @@ Read this first in a new session. Do not redo finished steps.
 - Logistic Regression: validation 0.7182.
 - July (drift): macro F1 0.7145. No retraining needed.
 - DistilBERT (20,000 rows): test macro F1 0.6881. The simple model wins.
-- Urgency rules, against labels by Claude (AI) on the first 100 rows: precision 0.654, recall 0.586, F1 0.618.
-  Saved in `results/urgency_claude.json` and `data/urgency_labels_claude.csv`. Not a human measurement.
+- Urgency rules (the ones in use), against labels by Claude (AI) on all 300 rows: precision 0.670, recall 0.648, F1 0.659.
+  First 100 rows only: F1 0.618. Labels are in `data/urgency_labels_claude.csv`. Not a human measurement.
+- New urgency rules were tried and NOT used. Rows 100-299: old F1 0.677, new F1 0.600 (new minus old: -0.184 to 0.026).
+  The new rules are kept in `results/urgency_rules_tried.py`, scores in `results/urgency_claude_200.json`.
+  They were overfitted to 100 training complaints. Do not change rules to fit these 300 rows; they are test data and have now been read.
 
 ## Code changes
 - `src/train_distilbert.py`: full model name, because the old short name no longer downloads.
