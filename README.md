@@ -66,7 +66,10 @@ With Docker, after training: `docker build -t complaint-ai .` then
 ## Limits
 
 - The website uses the TF-IDF model because it is small and fast. DistilBERT is a comparison.
-- Urgency uses keyword rules, and their accuracy is not measured yet. To measure them: run `python -m src.urgency_score` to make
+- Urgency uses keyword rules. First rough check: precision 0.654, recall 0.586, F1 0.618 on 100 test complaints
+  (`results/urgency_claude.json`). **These labels were made by an AI (Claude), not a person.** Claude had already seen the rules,
+  and read only the first 1,500 characters of 33 long complaints. The sample is small: the 95% range for F1 is about 0.45 to 0.76.
+- The rules are not yet measured against a person's labels. To do that: run `python -m src.urgency_score` to make
   300 rows, label them with `python -m src.label_urgency`, then run `python -m src.urgency_score` again.
 - The archive has complaints and outcomes, but no real bank replies, so draft quality needs human review.
 - Credit reporting is 89% of all January-February complaints, but few of those include a text, so it is only 2.5% of the training data.

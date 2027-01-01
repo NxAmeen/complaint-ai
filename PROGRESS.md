@@ -23,6 +23,8 @@ Read this first in a new session. Do not redo finished steps.
 - Logistic Regression: validation 0.7182.
 - July (drift): macro F1 0.7145. No retraining needed.
 - DistilBERT (20,000 rows): test macro F1 0.6881. The simple model wins.
+- Urgency rules, against labels by Claude (AI) on the first 100 rows: precision 0.654, recall 0.586, F1 0.618.
+  Saved in `results/urgency_claude.json` and `data/urgency_labels_claude.csv`. Not a human measurement.
 
 ## Code changes
 - `src/train_distilbert.py`: full model name, because the old short name no longer downloads.
@@ -30,7 +32,7 @@ Read this first in a new session. Do not redo finished steps.
 
 ## Still to do (owner decides)
 - [ ] Put a Gemini key in `.env` to try LLM replies.
-- [ ] The owner is labelling `data/urgency_labels.csv` (300 rows, made 1 Jan 2027): 1 = urgent, 0 = not urgent.
+- [ ] Optional: the owner is labelling `data/urgency_labels.csv` (300 rows, made 1 Jan 2027): 1 = urgent, 0 = not urgent.
   Labelling tool: `.venv/bin/python -m src.label_urgency`. It saves every answer and continues where it stopped.
   Never make this file again, or the labels are lost. When done: `.venv/bin/python -m src.urgency_score`, then add the scores to `README.md`.
   Use these rows only to measure the rules. They come from the test data.
